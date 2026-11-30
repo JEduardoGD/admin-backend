@@ -16,10 +16,6 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import mx.egd.fmre.register.persistence.repository.AficionadoRepository;
-import mx.egd.fmre.register.persistence.repository.AspiranteRepository;
-import mx.egd.fmre.register.persistence.repository.DatoContactoRepository;
-import mx.egd.fmre.register.persistence.repository.ImagenRepository;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
@@ -41,9 +37,13 @@ import mx.egd.fmre.register.persistence.entity.RegistroEntity;
 import mx.egd.fmre.register.persistence.entity.TipoAfiliacionEntity;
 import mx.egd.fmre.register.persistence.entity.TipoDatoContactoEntity;
 import mx.egd.fmre.register.persistence.entity.TipoImagenDocumentoEntity;
+import mx.egd.fmre.register.persistence.repository.AficionadoRepository;
 import mx.egd.fmre.register.persistence.repository.AfiliacionRepository;
 import mx.egd.fmre.register.persistence.repository.AfiliadoRepository;
+import mx.egd.fmre.register.persistence.repository.AspiranteRepository;
+import mx.egd.fmre.register.persistence.repository.DatoContactoRepository;
 import mx.egd.fmre.register.persistence.repository.EstadoRepository;
+import mx.egd.fmre.register.persistence.repository.ImagenRepository;
 import mx.egd.fmre.register.persistence.repository.PersonaRepository;
 import mx.egd.fmre.register.persistence.repository.RegistroRepository;
 import mx.egd.fmre.register.persistence.repository.TipoDatoContactoRepository;
@@ -57,16 +57,16 @@ import mx.egd.fmre.register.util.exception.FileInputUtilException;
 @Slf4j
 public class MigracionServiceImpl extends FileInputUtil implements MigracionService {
 
-    private final AspiranteRepository aspiranteRepository;
-    private final AficionadoRepository aficionadoRepository;
-    private final ImagenRepository imagenRepository;
-    private final RegistroRepository registroRepository;
-    private final AfiliadoRepository afiliadoRepository;
-    private final EstadoRepository estadoRepository;
+    private final AspiranteRepository        aspiranteRepository;
+    private final AficionadoRepository       aficionadoRepository;
+    private final ImagenRepository           imagenRepository;
+    private final RegistroRepository         registroRepository;
+    private final AfiliadoRepository         afiliadoRepository;
+    private final EstadoRepository           estadoRepository;
     private final TipoDatoContactoRepository tipoDatoContactoRepository;
-    private final PersonaRepository personaRepository;
-    private final AfiliacionRepository afiliacionRepository;
-    private final DatoContactoRepository datoContactoRepository;
+    private final PersonaRepository          personaRepository;
+    private final AfiliacionRepository       afiliacionRepository;
+    private final DatoContactoRepository     datoContactoRepository;
     
     private static final String EMAIL_REGEX_PAT = "^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@" 
             + "[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$"; 
