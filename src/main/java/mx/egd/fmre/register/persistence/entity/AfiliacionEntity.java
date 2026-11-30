@@ -30,6 +30,9 @@ public class AfiliacionEntity implements Serializable {
     @Column(name = "IDAFILIACION")
     private Integer idAfiliacion;
 
+    @Column(name = "VERIFICACION")
+    private int verificacion;
+
     @ManyToOne 
     @JoinColumn(name = "IDPERSONA")
     private PersonaEntity persona;
