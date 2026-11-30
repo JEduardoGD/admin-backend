@@ -22,7 +22,7 @@ import mx.egd.fmre.register.service.exceptions.AfiliacionServiceException;
 @RequiredArgsConstructor
 public class AfiliacionServiceImpl implements AfiliacionService   {
     
-    private final AfiliacionRepository afiliacionRepository;
+    private final AfiliacionRepository         afiliacionRepository;
     private final AfiliacionValidatorComponent afiliacionValidatorComponent;
     
     @Override
@@ -81,6 +81,17 @@ public class AfiliacionServiceImpl implements AfiliacionService   {
                 .findFirst()
                 .orElse(null);
         return AfiliacionEntityMapper.INSTANCE.map(afiliacionEntity);
+    }
+
+    @Override
+    public List<Afiliacion> findByVerificacionAndIdpersona(int verificacion, int idPersona)
+            throws AfiliacionServiceException {
+        List<AfiliacionEntity> afiliacionEntityList = afiliacionRepository.
+                findByIdAfiliacionAndIdPersona(verificacion, idPersona);
+        if (afiliacionEntityList != null) {
+            return afiliacionEntityList.stream().map(AfiliacionEntityMapper.INSTANCE::map).toList();
+        }
+        return null;
     }
 }
 

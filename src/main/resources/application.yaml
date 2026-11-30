@@ -1,5 +1,5 @@
 spring:
-    frontUrl: "${FRONT_URL}"
+    allowedCorsUrls: "${ALLOWED_CORS_URLS}"
     files:
         location: ${FILES_LOCATION}
         upload_path: "${UPLOAD_PATH}"
