@@ -28,4 +28,9 @@ public class TipoAfiliacionServiceImpl implements TipoAfiliacionService {
         }
         return tipoAfiliacionList.stream().map(TipoAfiliacionEntityMapper.INSTANCE::map).toList();
     }
+    
+    @Override
+    public TipoAfiliacionEntity findByIdTipoafiliacion(int idTipoAfiliacion) {
+        return tipoAfiliacionRepository.findById(idTipoAfiliacion).orElse(null);
+    }
 }

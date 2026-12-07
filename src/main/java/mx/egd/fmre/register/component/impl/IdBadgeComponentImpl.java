@@ -148,6 +148,18 @@ public class IdBadgeComponentImpl extends IdBadgeComponentStaticValues implement
     
     @Override
     public void addNombreAfiliado(Document document, Persona persona) throws IdBadgeComponentException {
+
+        PdfFont pdfFont = loadFont(ARIAL_BOLD_FONT_FILE);
+        Paragraph p = new Paragraph(createNombreAfiliado(persona))
+                .setFont(pdfFont)
+                .setFontSize(12)
+                .setFixedPosition(65, 75, 120);
+        p.setTextAlignment(TextAlignment.CENTER);
+        document.add(p);
+    }
+    
+    @Override
+    public String createNombreAfiliado(Persona persona) {
         String nombreCompleto = "";
         if (persona.getNombre() != null) {
             nombreCompleto += persona.getNombre() + TEXTO_SPACE;
@@ -158,15 +170,7 @@ public class IdBadgeComponentImpl extends IdBadgeComponentStaticValues implement
         if (persona.getSegundoApellido() != null) {
             nombreCompleto += persona.getSegundoApellido() + TEXTO_SPACE;
         }
-        nombreCompleto = nombreCompleto.trim();
-
-        PdfFont pdfFont = loadFont(ARIAL_BOLD_FONT_FILE);
-        Paragraph p = new Paragraph(nombreCompleto)
-                .setFont(pdfFont)
-                .setFontSize(12)
-                .setFixedPosition(65, 75, 120);
-        p.setTextAlignment(TextAlignment.CENTER);
-        document.add(p);
+        return nombreCompleto.trim();
     }
     
     @Override

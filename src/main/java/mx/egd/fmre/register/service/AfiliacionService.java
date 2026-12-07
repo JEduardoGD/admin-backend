@@ -15,4 +15,6 @@ public interface AfiliacionService {
     List<Afiliacion> findByPersona(Persona persona) throws AfiliacionServiceException;
 
     Afiliacion findActiveByPersona(Persona persona) throws AfiliacionServiceException;
+
+    List<Afiliacion> findByVerificacionAndIdpersona(int verificacion, int idpersona) throws AfiliacionServiceException;
 }

@@ -22,6 +22,8 @@ public interface IdBadgeComponent {
 
     void addNombreAfiliado(Document document, Persona persona) throws IdBadgeComponentException;
 
+    String createNombreAfiliado(Persona persona);
+
     void addVigencia(Document document, Afiliacion afiliacion) throws IdBadgeComponentException;
 
     void addIndicativo(Document document, String indicativo) throws IdBadgeComponentException;

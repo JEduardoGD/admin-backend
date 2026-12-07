@@ -20,8 +20,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class SecurityConfig {
     
-    @Value("${spring.frontUrl}")
-    private String frontUrl;
+    @Value("${spring.allowedCorsUrls}")
+    private String allowedCorsUrls;
     
     @Value("${enpoint.open}")
     private String endpointOpen;
@@ -30,10 +30,17 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            //.csrf(csrf -> csrf.disable()) // Disable CSRF for stateless APIs
+            .csrf(csrf -> csrf.disable()) // Disable CSRF for stateless APIs
             .authorizeHttpRequests(auth -> auth.requestMatchers(endpointOpen.split("\\;")).permitAll() // Open endpoints
                 .anyRequest().authenticated() // Secure everything else
-            ).oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults())); // Enable JWT validation
+            )
+            /*
+            .authorizeHttpRequests((authorizeHttpRequests) ->
+            authorizeHttpRequests
+                .requestMatchers("/**").permitAll()
+        )
+        */
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults())); // Enable JWT validation
 
         return http.build();
     }
@@ -43,7 +50,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         // 2. Define your allowed frontend origins, methods, and headers
-        configuration.setAllowedOrigins(List.of(frontUrl)); // Change to your frontend URL
+        configuration.setAllowedOrigins(List.of(allowedCorsUrls)); // Change to your frontend URL
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Cache-Control", "Content-Type"));
         configuration.setAllowCredentials(true);

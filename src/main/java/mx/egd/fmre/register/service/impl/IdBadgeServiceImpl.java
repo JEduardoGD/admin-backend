@@ -56,7 +56,7 @@ import mx.egd.fmre.register.service.exceptions.ServiceException;
 @RequiredArgsConstructor
 public class IdBadgeServiceImpl implements IdBadgeService {
     
-    private static final String URL_CHECK_FORMAT = "https://fmre.mx/afiliados?id=%s&rnd=%s";
+    private static final String URL_CHECK_FORMAT = "https://fmre.mx/validaafiliacion?id=%s&rnd=%s";
     
     private final IdBadgeComponent    idBadgeComponent;
     private final ImagenService       imagenService;
@@ -255,6 +255,51 @@ public class IdBadgeServiceImpl implements IdBadgeService {
 			throw new IdBadgeServiceException(e);
 		}
 	}
+    
+	@Override
+    public String getIndicativoAficionadoOAspirante(Persona persona) throws IdBadgeComponentException {
+        Aficionado aficionado = null;
+        List<Aficionado> aficionadoList;
+        try {
+            aficionadoList = aficionadoService.findActiveByPersona(persona);
+        } catch (AficionadoServiceException e) {
+            throw new IdBadgeComponentException("Error al consultar aficionado por persona");
+        }
+        if(aficionadoList != null && !aficionadoList.isEmpty()) {
+            aficionado =  aficionadoList.get(0);
+        }
+        
+        String indicativo;
+        
+        if (aficionado != null) {
+            indicativo = aficionado.getIndicativo();
+
+            if (indicativo.startsWith("XE")) {
+                return indicativo.substring(0, 3) + "-" + indicativo.substring(3, indicativo.length());
+            } else {
+                return indicativo;
+            }
+        }
+        Aspirante aspirante = null;
+        List<Aspirante> aspiranteList = null;
+        try {
+            aspiranteList = aspiranteService.findByPersona(persona);
+        } catch (AspiranteServiceException e) {
+            throw new IdBadgeComponentException("Error al consultar aspirante por persona");
+        }
+        if(aspiranteList != null && !aspiranteList.isEmpty()) {
+            aspirante = aspiranteList.get(0);
+        }
+        
+        if(aspirante == null) {
+            return null;
+        }
+        
+        Integer idEstado = aspirante.getIdEstado();
+        int contador = aspirante.getContadorEstado();
+        indicativo = "XE-SWL-" + String.format("%02d", idEstado) + "-" + String.format("%03d", contador);
+        return indicativo;
+    }
 	
 	private Properties parseSmtpProperties(String str) {
 		Properties properties = new Properties();
@@ -308,50 +353,6 @@ public class IdBadgeServiceImpl implements IdBadgeService {
         }
         return afiliacion;
     }
-    
-    private String getIndicativoAficionadoOAspirante(Persona persona) throws IdBadgeComponentException {
-        Aficionado aficionado = null;
-        List<Aficionado> aficionadoList;
-        try {
-            aficionadoList = aficionadoService.findActiveByPersona(persona);
-        } catch (AficionadoServiceException e) {
-            throw new IdBadgeComponentException("Error al consultar aficionado por persona");
-        }
-        if(aficionadoList != null && !aficionadoList.isEmpty()) {
-            aficionado =  aficionadoList.get(0);
-        }
-        
-        String indicativo;
-        
-        if (aficionado != null) {
-            indicativo = aficionado.getIndicativo();
-
-            if (indicativo.startsWith("XE")) {
-                return indicativo.substring(0, 3) + "-" + indicativo.substring(3, indicativo.length());
-            } else {
-                return indicativo;
-            }
-        }
-        Aspirante aspirante = null;
-        List<Aspirante> aspiranteList = null;
-        try {
-            aspiranteList = aspiranteService.findByPersona(persona);
-        } catch (AspiranteServiceException e) {
-            throw new IdBadgeComponentException("Error al consultar aspirante por persona");
-        }
-        if(aspiranteList != null && !aspiranteList.isEmpty()) {
-            aspirante = aspiranteList.get(0);
-        }
-        
-        if(aspirante == null) {
-            return null;
-        }
-        
-        Integer idEstado = aspirante.getIdEstado();
-        int contador = aspirante.getContadorEstado();
-        indicativo = "XE-SWL-" + String.format("%02d", idEstado) + "-" + String.format("%02d", contador);
-        return indicativo;
-    }
 
     private String getTipoAfiliacion(Afiliacion afiliacion) {
         if (afiliacion == null) {
@@ -369,6 +370,7 @@ public class IdBadgeServiceImpl implements IdBadgeService {
     }
     
     private String createCheckUrl(Afiliacion afiliacion) {
+        
         return String.format(URL_CHECK_FORMAT, afiliacion.getIdAfiliacion(), afiliacion.getIdAfiliacion());
     }
 }
